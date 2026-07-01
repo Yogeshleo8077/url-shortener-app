@@ -19,12 +19,17 @@ const App = () => {
 
     try {
       // Axios ke zariye backend API ko request bhej rahe hain
-      const response = await axios.post("http://localhost:5000/api/shorten", {
-        originalUrl: originalUrl,
-      });
+      const response = await axios.post(
+        "https://url-shortener-app-f8co.onrender.com/api/shorten",
+        {
+          originalUrl: originalUrl,
+        },
+      );
 
       // Backend ne jo code diya (jaise '362b2688'), usse hum pura URL bana lenge
-      setShortUrl(`http://localhost:5000/${response.data.shortCode}`);
+      setShortUrl(
+        `https://url-shortener-app-f8co.onrender.com/${response.data.shortCode}`,
+      );
     } catch (err) {
       setError(
         "Failed to shorten the URL. Check backend connection or format.",
