@@ -74,9 +74,8 @@ export const redirectUrl = async (req, res) => {
             // Cache it for future visits
             await redisClient.set(shortCode, urlDoc.originalUrl, { EX: 86400 }); // 24 hours
 
-            // Increment clicks
-            urlDoc.clicks++;
-            await urlDoc.save();
+            // Increment clicks atomically to prevent race conditions
+            await Url.updateOne({ shortCode }, { $inc: { clicks: 1 } });
 
             return res.redirect(urlDoc.originalUrl);
         }
