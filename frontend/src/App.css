@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+/* 1. Global Reset aur Background (Pehle index.css me tha) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif; /* Modern aur premium font */
+}
+
+body {
+  /* Dark, chamakta hua premium gradient background */
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  align-items: center; /* Center me lane ke liye */
+  justify-content: center;
+}
+
+/* 2. Main Dabba (Glassmorphism) */
+.container {
+  /* Glass jaisa transparent background */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  
+  /* Styling aur shadows */
+  padding: 40px 30px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  transition: transform 0.3s ease; /* Halki si animation ke liye */
+}
+
+.container:hover {
+  transform: translateY(-5px); /* Jab mouse upar aaye toh thoda upar uthega */
+}
+
+.container h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  background: linear-gradient(to right, #60a5fa, #c084fc); /* Gradient Text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* 3. Form aur Input Field */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2); /* Input ka background aur dark */
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+input:focus {
+  /* Jab user type kare toh chamak */
+  border-color: #8b5cf6;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+/* 4. Button Animations */
+button {
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #a855f7); /* Vibrant violet/blue */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+}
+
+button:hover {
+  transform: scale(1.02); /* Thoda bada hoga */
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+}
+
+button:active {
+  transform: scale(0.98); /* Dabane pe chota hoga */
+}
+
+/* 5. Error aur Success Box */
+.error {
+  color: #ef4444;
+  margin-top: 15px;
+  font-size: 14px;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.result-box {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(34, 197, 94, 0.1); /* Halka Green Success ke liye */
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 12px;
+  animation: fadeIn 0.5s ease-out; /* Dikhne ki animation */
+}
+
+.result-box p {
+  color: #86efac;
+  margin-bottom: 10px;
+}
+
+.result-box a {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 18px;
+  margin-bottom: 15px;
+  word-break: break-all;
+}
+
+.result-box a:hover {
+  text-decoration: underline;
+}
+
+.copy-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1); /* Transparent white */
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: -100px; /* Shuru mein chhupa hoga */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+  transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Bouncy animation */
+  z-index: 1000;
+}
+
+.toast.show {
+  bottom: 40px; /* Jab dikhana ho toh upar aayega */
+}
